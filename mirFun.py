@@ -327,7 +327,8 @@ def mouse_move_to_sell(hd):   # 移动鼠标卖东西操作无法后台,使用�
 
 
 def mouse_move_to_trade(hd):   # 移动鼠标交易操作无法后台,使用前台命令
-    pos_sell = [716, 262] # 交易框位置
+    # pos_sell = [716, 262] # 交易框位置
+    pos_sell = [308, 262] # 交易框位置
     scaling = get_window_monitor_scaling(hd)
     if hd == win32gui.GetForegroundWindow():
         x, y, w, h = win32gui.GetWindowRect(hd)
@@ -338,7 +339,7 @@ def mouse_move_to_trade(hd):   # 移动鼠标交易操作无法后台,使用前�
         tmp = pos
         mouse_move_and_click(pos)
         time.sleep(0.1)
-        pos = x + round(pos_sell[0]*scaling), y + round(pos_sell[1]*scaling)
+        pos = x + round((w-pos_sell[0])*scaling), y + round(pos_sell[1]*scaling)
         mouse_move_and_click(pos)
         time.sleep(0.1)
         mouse_move_and_click(tmp)  # 恢复鼠标位置
