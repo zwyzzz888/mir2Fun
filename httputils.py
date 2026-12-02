@@ -38,6 +38,7 @@ class HTTPRequest:
                 'headers': HTTPRequest._merge_headers(HTTPRequest.default_options['headers'], options.get('headers', {})),
                 'json': data,
                 'timeout': options.get('timeout', HTTPRequest.default_options['timeout']),
+                'verify': False,
             }
             response = requests.request(**final_options)
             response.raise_for_status()  # 检查响应状态码
@@ -78,7 +79,7 @@ class HTTPRequest:
             "app_key": "C9D0523F019B3D49CF0D62F5CDCDF60F",
             "username": mac_address,  # 使用格式化后的 MAC 地址
             "logintime": str(int(time.time())),  # 当前时间的10位时间戳
-            "loginip": requests.get('https://ipecho.net/plain').text.strip(),  # 获取本机外网IP
+            "loginip": requests.get('http://ipecho.net/plain', verify=False).text.strip(),  # 获取本机外网IP
             "info": ', '.join([f for f in os.listdir('Data') if f.endswith('.itm')]) if os.path.exists('Data') else "",  # 拼接Data目录下的.itm文件名
             "sourceType": "1",
             "yesapi_allow_origin": "1"
