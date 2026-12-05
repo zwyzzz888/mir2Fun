@@ -15,5 +15,5 @@ PyQt5-stubs==5.15.6.0
 PyQt5_sip==12.17.0
 pywin32==307
 pywin32-ctypes==0.2.1
-setuptools==80.9.0
+setuptools==83.0.0
 six==1.16.0
